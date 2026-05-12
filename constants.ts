@@ -132,10 +132,11 @@ const generateMockData = (): StudentAdmissionData[] => {
   
   for (let i = 0; i < TOTAL_STUDENTS; i++) {
     // 1. 학생 1명의 고유 성적 생성 (변하지 않는 값)
-    const studentNumber = `학생 #${String(i + 1).padStart(3, '0')}`;
+    const studentName = `학생 #${String(i + 1).padStart(3, '0')}`;
     const baseGpa = Number((Math.random() * (5.5 - 1.0) + 1.0).toFixed(2)); // 1.0 ~ 5.5
     // 기수 할당: 17기 또는 18기
     const cohort = Math.random() > 0.4 ? '18기' : '17기';
+    const studentNumber = `${cohort}_${studentName}_${baseGpa}`;
     
     // 세부 과목 성적 생성
     const k = getRandomGrade(baseGpa);
@@ -196,6 +197,7 @@ const generateMockData = (): StudentAdmissionData[] => {
       data.push({
         id: `2026-${i}-${j}`, // 고유 ID
         studentNumber,        // 학생 식별자 (공유됨)
+        studentName,          // 학생 이름
         cohort,               // 기수 정보
         university: uni,
         admissionType: admissionTypes[Math.floor(Math.random() * admissionTypes.length)],

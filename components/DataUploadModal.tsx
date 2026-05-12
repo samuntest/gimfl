@@ -89,8 +89,15 @@ const DataUploadModal: React.FC<Props> = ({ onUpload, onClose }) => {
             const nameStr = rawName ? String(rawName).trim() : '';
             if (nameStr === '이름' || nameStr === '성명' || nameStr === '학생명') continue;
             
-            const studentNumber = nameStr || `Unknown-${i + 1}`;
+            const studentName = nameStr || `Unknown-${i + 1}`;
             const cohort = lastSeenCohort; // 병합된 셀이거나 비어있으면 마지막으로 본 기수 사용
+            
+            // 내신 컬럼 매칭 (AR ~ DF)
+            const gpa = cleanNumber(row[43]);      // AR
+            const gpaCore = cleanNumber(row[54]);  // BC
+            
+            // 동명이인 처리를 위해 studentNumber에 GPA 정보를 포함시킵니다.
+            const studentNumber = `${cohort}_${studentName}_${gpa}`;
 
             // K열(Index 10)에서 전형 정보 추출
             const rawAdmission = String(row[10] || '-').trim();
@@ -101,10 +108,6 @@ const DataUploadModal: React.FC<Props> = ({ onUpload, onClose }) => {
             const stage1 = String(row[21] || '-').trim(); // V열
             const finalStatusRaw = String(row[22] || '').trim(); // W열
             const rejectionReason = String(row[23] || '').trim(); // X열 (불합격 사유)
-            
-            // 내신 컬럼 매칭 (AR ~ DF)
-            const gpa = cleanNumber(row[43]);      // AR
-            const gpaCore = cleanNumber(row[54]);  // BC
             const gpaKorean = cleanNumber(row[65]); // BN
             const gpaEnglish = cleanNumber(row[76]); // BY
             const gpaMath = cleanNumber(row[87]);   // CJ
@@ -148,7 +151,8 @@ const DataUploadModal: React.FC<Props> = ({ onUpload, onClose }) => {
 
             parsedData.push({
               id: `row-${i}-${Date.now()}`, // 행마다 고유 ID 부여
-              studentNumber, // D열 값을 기준으로 학생 식별
+              studentNumber,
+              studentName,
               cohort,
               university, admissionType, admissionDetail,
               major, quota, stage1, status, rejectionReason,
@@ -188,7 +192,7 @@ const DataUploadModal: React.FC<Props> = ({ onUpload, onClose }) => {
     },
     multiple: false,
     disabled: isProcessing
-  });
+  } as any);
 
   return (
     <div className="fixed inset-0 bg-black/70 backdrop-blur-md flex items-center justify-center z-[110] p-4">

@@ -4,6 +4,7 @@ export type ResultStatus = 'PASS' | 'FAIL';
 export interface StudentAdmissionData {
   id: string;
   studentNumber: string;
+  studentName: string;
   cohort: string; // 기수 (예: 17기, 18기)
   university: string;
   admissionType: string;   // 전형유형 (H열)

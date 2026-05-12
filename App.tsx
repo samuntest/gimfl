@@ -217,6 +217,7 @@ const App: React.FC = () => {
     if (searchTerm) {
       const lower = searchTerm.toLowerCase();
       data = data.filter(d => 
+        d.studentName.toLowerCase().includes(lower) ||
         d.major.toLowerCase().includes(lower) || 
         d.university.toLowerCase().includes(lower) ||
         d.admissionType.toLowerCase().includes(lower) ||

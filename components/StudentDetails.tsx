@@ -11,8 +11,13 @@ interface Props {
 const StudentDetails: React.FC<Props> = ({ student, allData, onClose }) => {
   const [activeTab, setActiveTab] = useState<'grades' | 'history'>('grades');
 
-  // 같은 학생(학번 기준)의 모든 지원 내역 찾기
-  const admissionHistory = allData.filter(d => d.studentNumber === student.studentNumber);
+  // 같은 학생(학번 + 내신 성격 기준)의 모든 지원 내역 찾기
+  // 동명이인 처리를 위해 studentNumber뿐만 아니라 gpa도 함께 비교합니다.
+  const admissionHistory = allData.filter(d => 
+    d.studentNumber === student.studentNumber && 
+    d.gpa === student.gpa &&
+    d.gpaCore === student.gpaCore
+  );
 
   const getStage1Color = (stage1: string) => {
     // 순서 중요: '불합격'을 먼저 체크해야 함 ('불합격' 문자열에 '합격'이 포함되어 있기 때문)
@@ -38,6 +43,9 @@ const StudentDetails: React.FC<Props> = ({ student, allData, onClose }) => {
           <div className="relative z-10 pt-1">
             <div className="flex items-center gap-3 mb-1">
               <h2 className="text-2xl font-black tracking-tight">{student.university}</h2>
+              <span className="text-xl font-bold bg-white/10 px-2 py-0.5 rounded text-white/90">
+                {student.studentName}
+              </span>
               <span className="px-2 py-0.5 rounded-md bg-white/20 text-white text-[11px] font-bold border border-white/10 shadow-sm backdrop-blur-sm">
                 {student.cohort}
               </span>
